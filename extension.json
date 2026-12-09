@@ -17,9 +17,7 @@
 		"MediaWiki\\Extension\\ManticoreSearch\\": "includes/"
 	},
 	"AutoloadClasses": {
-		"ManticoreMWSearch": "includes/ManticoreMWSearch.php",
-		"ManticoreMWSearchResult": "includes/ManticoreMWSearchResult.php",
-		"ManticoreMWSearchResultSet": "includes/ManticoreMWSearchResultSet.php",
+		"ManticoreMWSearch": "includes/Compat/ManticoreMWSearch.php",
 		"SphinxMWSearch": "includes/Compat/SphinxMWSearch.php"
 	},
 	"ExtensionFunctions": [
