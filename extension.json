@@ -1,51 +1,88 @@
 {
-	"name": "SphinxSearch",
+	"name": "ManticoreSearch",
 	"author": [
 		"Svemir Brkic",
 		"Paul Grinberg"
 	],
-	"url": "https://www.mediawiki.org/wiki/Extension:SphinxSearch",
-	"descriptionmsg": "sphinxsearch-desc",
-	"license-name": "GPL-2.0",
+	"url": "https://www.mediawiki.org/wiki/Extension:ManticoreSearch",
+	"descriptionmsg": "manticoresearch-desc",
+	"license-name": "GPL-2.0-or-later",
 	"type": "other",
-	"version": "1.0.0",
+	"version": "2.0.0",
 	"requires": {
-		"MediaWiki": ">= 1.41.0"
+		"MediaWiki": ">= 1.43.0"
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\ManticoreSearch\\": "includes/"
 	},
 	"AutoloadClasses": {
-		"SphinxMWSearch": "SphinxMWSearch.php",
-		"SphinxMWSearchResult": "SphinxMWSearchResult.php",
-		"SphinxMWSearchResultSet": "SphinxMWSearchResultSet.php"
+		"ManticoreMWSearch": "includes/ManticoreMWSearch.php",
+		"ManticoreMWSearchResult": "includes/ManticoreMWSearchResult.php",
+		"ManticoreMWSearchResultSet": "includes/ManticoreMWSearchResultSet.php",
+		"SphinxMWSearch": "includes/Compat/SphinxMWSearch.php"
 	},
 	"ExtensionFunctions": [
-		"SphinxMWSearch::initialize"
+		"MediaWiki\\Extension\\ManticoreSearch\\ManticoreMWSearch::initialize"
 	],
+	"HookHandlers": {
+		"main": {
+			"class": "MediaWiki\\Extension\\ManticoreSearch\\Hooks"
+		}
+	},
+	"Hooks": {
+		"PrefixSearchBackend": "main"
+	},
 	"MessagesDirs": {
-		"SphinxSearch": [
+		"ManticoreSearch": [
 			"i18n"
 		]
 	},
 	"config": {
-		"SphinxSearch_host": "127.0.0.1",
-		"SphinxSearch_port": 9312,
-		"SphinxSearch_index": "wiki_main",
-		"SphinxSearch_index_list": "*",
-		"SphinxSearch_index_weights": "null",
-		"SphinxSearch_mode": 4,
-		"SphinxSearch_sortmode": 0,
-		"SphinxSearch_sortby": "",
-		"SphinxSearch_maxmatches": 1000,
-		"SphinxSearch_cutoff": 0,
-		"SphinxSearch_weights": {
-			"old_text": 1,
-			"page_title": 100
+		"ManticoreSearch_host": {
+			"value": "127.0.0.1"
 		},
-		"SphinxSearchMWHighlighter": false,
-		"SphinxSuggestMode": "",
-		"SphinxSearchAspellPath": "aspell",
-		"SphinxSearchPersonalDictionary": "",
-		"EnableSphinxInfixSearch": false,
-		"EnableSphinxPrefixSearch": false
+		"ManticoreSearch_port": {
+			"value": 9306
+		},
+		"ManticoreSearch_index": {
+			"value": "wiki_main"
+		},
+		"ManticoreSearch_index_list": {
+			"value": "*"
+		},
+		"ManticoreSearch_index_weights": {
+			"value": null
+		},
+		"ManticoreSearch_maxmatches": {
+			"value": 1000
+		},
+		"ManticoreSearch_cutoff": {
+			"value": 0
+		},
+		"ManticoreSearch_weights": {
+			"value": {
+				"old_text": 1,
+				"page_title": 100
+			}
+		},
+		"ManticoreSearchMWHighlighter": {
+			"value": false
+		},
+		"ManticoreSuggestMode": {
+			"value": ""
+		},
+		"ManticoreSearchAspellPath": {
+			"value": "aspell"
+		},
+		"ManticoreSearchPersonalDictionary": {
+			"value": ""
+		},
+		"EnableManticoreInfixSearch": {
+			"value": false
+		},
+		"EnableManticorePrefixSearch": {
+			"value": false
+		}
 	},
-	"manifest_version": 1
+	"manifest_version": 2
 }

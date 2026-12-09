@@ -1,6 +1,8 @@
 {
 	"require": {
-		"neutron/sphinxsearch-api": "*"
+		"php": ">=8.3",
+		"ext-pdo": "*",
+		"ext-pdo_mysql": "*"
 	},
 	"require-dev": {
 		"mediawiki/mediawiki-codesniffer": "52.0.0",
